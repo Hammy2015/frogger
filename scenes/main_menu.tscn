@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://dughj3ox21kgw"]
+
+[ext_resource type="Texture2D" uid="uid://jv85r4fhwyun" path="res://assets/new_game.png" id="1_bqqt6"]
+[ext_resource type="Script" uid="uid://c80n3ovua5yvs" path="res://scripts/main_menu.gd" id="1_wu84c"]
+[ext_resource type="Texture2D" uid="uid://bw1c1oy0mgpdg" path="res://assets/high_score.png" id="3_8ln24"]
+[ext_resource type="Script" uid="uid://dc2racdpbimyw" path="res://scripts/HighscoreManager.gd" id="4_wu84c"]
+
+[node name="MainMenu" type="MarginContainer"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 120
+theme_override_constants/margin_bottom = 80
+script = ExtResource("1_wu84c")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("1_bqqt6")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="HighScore" type="TextureRect" parent="HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+texture = ExtResource("3_8ln24")
+
+[node name="HighScore1" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 25
+text = "0"
+
+[node name="HighscoreManager" type="Node" parent="."]
+script = ExtResource("4_wu84c")
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/TextureButton" to="." method="_on_texture_button_pressed"]
