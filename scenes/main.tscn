@@ -1,55 +1,29 @@
-[gd_scene load_steps=8 format=3 uid="uid://b68ughfrsxwli"]
+[gd_scene load_steps=5 format=3 uid="uid://b68ughfrsxwli"]
 
 [ext_resource type="PackedScene" uid="uid://bxm41mm30uuka" path="res://scenes/tile_map_layer.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://3yjpjagorucl" path="res://scenes/frogger.tscn" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://p36q5hjtngnp" path="res://scripts/tile_map_layer.gd" id="2_sugp2"]
-[ext_resource type="Script" uid="uid://dd7w3yj3lkrm4" path="res://scripts/car1_pathing.gd" id="4_tbgi4"]
-[ext_resource type="PackedScene" uid="uid://dfgk8leay1vy3" path="res://scenes/car_2.tscn" id="5_tbgi4"]
-
-[sub_resource type="Curve2D" id="Curve2D_0wfyh"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -127, 808, 0, 0, 0, 0, -127, 808, 0, 0, 0, 0, 1221, 808)
-}
-point_count = 3
-
-[sub_resource type="Curve2D" id="Curve2D_tbgi4"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -120, 1238, 0, 0, 0, 0, 1354, 1245, 0, 0, 0, 0, 1341, 1630, 0, 0, 0, 0, -113, 1626, 0, 0, 0, 0, -120, 1238)
-}
-point_count = 5
+[ext_resource type="PackedScene" uid="uid://bkd8lxdcjmmri" path="res://scenes/car_1.tscn" id="3_jyhfs"]
 
 [node name="Main" type="Node2D"]
 
 [node name="TileMapLayer" parent="." instance=ExtResource("1_o5qli")]
 script = ExtResource("2_sugp2")
+car_scene = ExtResource("3_jyhfs")
 
 [node name="Frogger" parent="TileMapLayer" instance=ExtResource("2_0wfyh")]
 
-[node name="CarPath2D1" type="Path2D" parent="TileMapLayer"]
-curve = SubResource("Curve2D_0wfyh")
+[node name="Car1Timer" type="Timer" parent="TileMapLayer"]
 
-[node name="PathFollow2D" type="PathFollow2D" parent="TileMapLayer/CarPath2D1"]
-position = Vector2(-127.241684, 808)
-script = ExtResource("4_tbgi4")
+[node name="Car2Timer" type="Timer" parent="TileMapLayer"]
 
-[node name="Car2" parent="TileMapLayer/CarPath2D1/PathFollow2D" instance=ExtResource("5_tbgi4")]
+[node name="Car3Timer" type="Timer" parent="TileMapLayer"]
 
-[node name="CarPath2D2" type="Path2D" parent="TileMapLayer"]
-position = Vector2(0, 216)
-curve = SubResource("Curve2D_0wfyh")
+[node name="Car4Timer" type="Timer" parent="TileMapLayer"]
 
-[node name="PathFollow2D" type="PathFollow2D" parent="TileMapLayer/CarPath2D2"]
-position = Vector2(-127.241684, 808)
-script = ExtResource("4_tbgi4")
+[node name="Car5Timer" type="Timer" parent="TileMapLayer"]
 
-[node name="Car2" parent="TileMapLayer/CarPath2D2/PathFollow2D" instance=ExtResource("5_tbgi4")]
+[node name="Car1Marker" type="Marker2D" parent="TileMapLayer"]
+position = Vector2(-50, 810)
 
-[node name="Path2D" type="Path2D" parent="TileMapLayer"]
-curve = SubResource("Curve2D_tbgi4")
-
-[node name="PathFollow2D" type="PathFollow2D" parent="TileMapLayer/Path2D"]
-position = Vector2(-120, 1238)
-rotation = 0.0047489465
-script = ExtResource("4_tbgi4")
-
-[node name="Car2" parent="TileMapLayer/Path2D/PathFollow2D" instance=ExtResource("5_tbgi4")]
+[connection signal="timeout" from="TileMapLayer/Car1Timer" to="TileMapLayer" method="_on_car_1_timer_timeout"]

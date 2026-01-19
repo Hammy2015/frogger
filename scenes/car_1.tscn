@@ -7,6 +7,8 @@
 size = Vector2(200, 97)
 
 [node name="Car1" type="RigidBody2D"]
+mass = 0.001
+gravity_scale = 0.0
 script = ExtResource("1_svl2s")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -15,3 +17,8 @@ texture = ExtResource("1_ydp05")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(5, -2.5)
 shape = SubResource("RectangleShape2D_5ryfl")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(-94, -51, 198, 98)
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

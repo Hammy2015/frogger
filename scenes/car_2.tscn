@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f0n8o"]
 size = Vector2(201, 95)
 
-[node name="Car2" type="Area2D"]
+[node name="Car2" type="Area2D" groups=["mobs"]]
 rotation = 3.1415927
 script = ExtResource("1_f0n8o")
 
