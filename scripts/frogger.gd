@@ -1,6 +1,6 @@
 extends Area2D
 
-signal hit
+signal car_hit
 
 var start_pos
 var input_dir
@@ -25,13 +25,6 @@ func _process(delta: float) -> void:
 		else:
 			#TODO: do something when can't go to target
 			pass
-
-
-func _on_area_entered(area) -> void:
-	print("area")
-	if area.name == "Car":
-		hit.emit()
-
 
 func get_input_direction():
 	#handle movement by taking direction entered as input_dir value, then handled in _process()
@@ -71,3 +64,9 @@ func start(pos):
 	input_dir = Vector2.ZERO
 	show()
 	$CollisionShape2D.disabled = false
+
+
+func _on_body_entered(body: Node2D) -> void:
+	print(body.name)
+	if body.name.substr(0,3) == "Car":
+		car_hit.emit()

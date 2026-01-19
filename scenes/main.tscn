@@ -26,4 +26,21 @@ car_scene = ExtResource("3_jyhfs")
 [node name="Car1Marker" type="Marker2D" parent="TileMapLayer"]
 position = Vector2(-50, 810)
 
+[node name="Car2Marker" type="Marker2D" parent="TileMapLayer"]
+position = Vector2(1242, 918)
+
+[node name="Car3Marker" type="Marker2D" parent="TileMapLayer"]
+position = Vector2(-54, 1026)
+
+[node name="Car4Marker" type="Marker2D" parent="TileMapLayer"]
+position = Vector2(1242, 1134)
+
+[node name="Car5Marker" type="Marker2D" parent="TileMapLayer"]
+position = Vector2(-54, 1242)
+
+[connection signal="car_hit" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_car_hit"]
 [connection signal="timeout" from="TileMapLayer/Car1Timer" to="TileMapLayer" method="_on_car_1_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Car2Timer" to="TileMapLayer" method="_on_car_2_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Car3Timer" to="TileMapLayer" method="_on_car_3_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Car4Timer" to="TileMapLayer" method="_on_car_4_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Car5Timer" to="TileMapLayer" method="_on_car_5_timer_timeout"]

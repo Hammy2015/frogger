@@ -2,6 +2,8 @@ extends TileMapLayer
 
 @onready var frogger_ref = $Frogger
 const CAR_VELOCITY = 300
+const CAR_MIN_TIME = 2
+const CAR_MAX_TIME = 7
 
 @export var car_scene: PackedScene
 
@@ -19,7 +21,10 @@ func _process(delta: float) -> void:
 func new_game():
 	get_tree().call_group("mobs", "queue_free")
 	$Car1Timer.start()
-	
+	$Car2Timer.start()
+	$Car3Timer.start()
+	$Car4Timer.start()
+	$Car5Timer.start()
 
 func request_move(unit, direction: Vector2i):
 	var cell_start = local_to_map(unit.position)
@@ -37,21 +42,20 @@ func request_move(unit, direction: Vector2i):
 	else:
 		print("No Tile Found")
 
-func spawn_car(car_number):
-	#TODO: spawn car on given lane
+func spawn_car(car_number, pointer: Marker2D):
+	#Creates car in given spot (Marker2D)
 	var car = car_scene.instantiate()
 	
-	match car_number:
-		1:
-			print("creating car 1")
-			car.position = $Car1Marker.position
-			car.rotation = PI
-			var velocity = Vector2(200,0)
-			car.linear_velocity = velocity
+	car.position = pointer.position
+	car.rotation = car_number * PI
+	var velocity
+	if car_number % 2 == 1:
+		velocity = Vector2(CAR_VELOCITY,0)
+	else:
+		velocity = Vector2(CAR_VELOCITY * -1, 0)
+	car.linear_velocity = velocity
 	
 	add_child(car)
-	
-	pass
 
 func game_over():
 	$Car1Timer.stop()
@@ -61,8 +65,31 @@ func game_over():
 	$Car5Timer.stop()
 
 func _on_car_1_timer_timeout() -> void:
-	print("Timer1 ended")
-	spawn_car(1)
-	$Car1Timer.wait_time = randf_range(2,10)
+	spawn_car(1, $Car1Marker)
+	$Car1Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
 	$Car1Timer.start()
-	pass # Replace with function body.
+
+func _on_frogger_car_hit() -> void:
+	game_over()
+
+func _on_car_2_timer_timeout() -> void:
+	spawn_car(2, $Car2Marker)
+	$Car2Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
+	$Car2Timer.start()
+
+func _on_car_3_timer_timeout() -> void:
+	spawn_car(3, $Car3Marker)
+	$Car3Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
+	$Car3Timer.start()
+
+
+func _on_car_4_timer_timeout() -> void:
+	spawn_car(4, $Car4Marker)
+	$Car4Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
+	$Car4Timer.start()
+
+
+func _on_car_5_timer_timeout() -> void:
+	spawn_car(5, $Car5Marker)
+	$Car5Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
+	$Car5Timer.start()
