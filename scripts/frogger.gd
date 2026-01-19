@@ -1,0 +1,72 @@
+extends Area2D
+
+signal hit
+
+var start_pos
+var input_dir
+var grid_size
+
+@onready var parent = get_parent()
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	start_pos = Vector2(108 * 6, 108 * 13 - 54)
+	grid_size = parent.tile_set.tile_size.x
+	
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	get_input_direction()
+	if input_dir:
+		var target_coordinates = parent.request_move(self, input_dir)
+		if target_coordinates:
+			move_to(target_coordinates)
+		else:
+			#TODO: do something when can't go to target
+			pass
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if area.name == "Car":
+		hit.emit()
+
+
+func get_input_direction():
+	#handle movement by taking direction entered as input_dir value, then handled in _process()
+	input_dir = Vector2.ZERO
+	
+	if Input.is_action_just_pressed("Up"):
+		input_dir = Vector2(0,-1)
+	if Input.is_action_just_pressed("Down"):
+		input_dir = Vector2(0,1)
+	if Input.is_action_just_pressed("Left"):
+		input_dir = Vector2(-1,0)
+	if Input.is_action_just_pressed("Right"):
+		input_dir = Vector2(1,0)
+
+func move_to(target_coordinates):
+	#TODO: uncomment out code related to animation
+	set_process(false)
+	#var move_direction = (target_coordinates - position).normalized()
+	var move_direction = target_coordinates
+	var target_position = position + Vector2(target_coordinates.x,target_coordinates.y) * grid_size
+	#animation_playback.start("move")
+	
+	#var tween := create_tween()
+	#tween.set_ease(Tween.EASE_IN)
+	var end = $Pivot.position + Vector2(move_direction.x,move_direction.y) * grid_size
+	#tween.tween_property($Pivot, "position", end walk_animation_time)
+	
+	#await tween.finished
+	$Pivot.position = Vector2.ZERO
+	position = target_position
+	#animation_playback.start("idle")
+	
+	set_process(true)
+
+func start(pos):
+	position = pos
+	input_dir = Vector2.ZERO
+	show()
+	$CollisionShape2D.disabled = false
