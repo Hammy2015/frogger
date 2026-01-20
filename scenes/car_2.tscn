@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dfgk8leay1vy3"]
+
+[ext_resource type="Script" uid="uid://bdibeuwb77lf6" path="res://scripts/car_1.gd" id="1_f0n8o"]
+[ext_resource type="Texture2D" uid="uid://bkdn05ldg4eip" path="res://assets/frogger_car1.png" id="1_ovsvb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0n8o"]
+size = Vector2(201, 95)
+
+[node name="Car2" type="Area2D" groups=["mobs"]]
+rotation = 3.1415927
+script = ExtResource("1_f0n8o")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ovsvb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4.5, -0.5)
+shape = SubResource("RectangleShape2D_f0n8o")

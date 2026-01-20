@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://bkd8lxdcjmmri"]
+
+[ext_resource type="Script" uid="uid://bdibeuwb77lf6" path="res://scripts/car_1.gd" id="1_svl2s"]
+[ext_resource type="Texture2D" uid="uid://bkdn05ldg4eip" path="res://assets/frogger_car1.png" id="1_ydp05"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ryfl"]
+size = Vector2(200, 97)
+
+[node name="Car1" type="RigidBody2D"]
+collision_mask = 0
+mass = 0.001
+gravity_scale = 0.0
+script = ExtResource("1_svl2s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ydp05")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(5, -2.5)
+shape = SubResource("RectangleShape2D_5ryfl")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(-94, -51, 198, 98)
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]
