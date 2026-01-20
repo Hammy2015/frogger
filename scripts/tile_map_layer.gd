@@ -25,6 +25,7 @@ func new_game():
 	$Car3Timer.start()
 	$Car4Timer.start()
 	$Car5Timer.start()
+	$Log1Timer.start()
 
 func request_move(unit, direction: Vector2i):
 	var cell_start = local_to_map(unit.position)
@@ -56,6 +57,10 @@ func spawn_car(car_number, pointer: Marker2D):
 	car.linear_velocity = velocity
 	
 	add_child(car)
+
+func spawn_log(log_number, path: PathFollow2D):
+	
+	pass
 
 func game_over():
 	$Car1Timer.stop()
@@ -93,3 +98,8 @@ func _on_car_5_timer_timeout() -> void:
 	spawn_car(5, $Car5Marker)
 	$Car5Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
 	$Car5Timer.start()
+
+
+func _on_log_1_timer_timeout() -> void:
+	spawn_log(1,$Log1Path/PathFollow2D)
+	pass # Replace with function body.

@@ -1,14 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://f08y3vdembns"]
+[gd_scene load_steps=4 format=3 uid="uid://f08y3vdembns"]
 
 [ext_resource type="Texture2D" uid="uid://0216uqlr7hx3" path="res://assets/frogger_log_middle.png" id="1_8hjom"]
+[ext_resource type="Script" uid="uid://3iv2be5n0xag" path="res://log_section.gd" id="1_orrvt"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_orrvt"]
-size = Vector2(108, 108)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q2ycv"]
+size = Vector2(108, 102)
 
-[node name="LogSection" type="RigidBody2D"]
+[node name="LogSection" type="Area2D"]
+script = ExtResource("1_orrvt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_q2ycv")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_8hjom")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_orrvt")
