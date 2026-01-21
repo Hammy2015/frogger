@@ -5,7 +5,10 @@ const CAR_VELOCITY = 300
 const CAR_MIN_TIME = 2
 const CAR_MAX_TIME = 7
 
+const LOG_VELOCITY = 300
+
 @export var car_scene: PackedScene
+@export var log_scene: PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,6 +19,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	$Log1Path/PathFollow2D.progress += delta * LOG_VELOCITY
 	pass
 
 func new_game():
@@ -59,8 +63,29 @@ func spawn_car(car_number, pointer: Marker2D):
 	add_child(car)
 
 func spawn_log(log_number, path: PathFollow2D):
+	var log = []
+	#first log
+	log.append(log_scene.instantiate())
 	
-	pass
+	if log_number % 2 == 1:
+		log[0].set_type("right")
+	else:
+		log[0].set_type("left")
+	
+	log.append(log_scene.instantiate())
+	log[1].set_type("middle")
+	
+	log.append(log_scene.instantiate())	
+	if log_number % 2 == 1:
+		log[2].set_type("left")
+	else:
+		log[2].set_type("right")
+	
+	for x in log:
+		# spawn log section, then await till section has moved enough that next one can spawn
+		$Log1Path/PathFollow2D.add_child(x)
+		$Log1SecTimer.start()
+		await $Log1SecTimer.timeout
 
 func game_over():
 	$Car1Timer.stop()
