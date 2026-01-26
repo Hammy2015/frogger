@@ -1,6 +1,7 @@
 extends Area2D
 
 signal car_hit
+signal log_hit(body: Node2D)
 
 var start_pos
 var input_dir
@@ -12,7 +13,7 @@ var grid_size
 func _ready() -> void:
 	start_pos = Vector2(108 * 6, 108 * 13 - 54)
 	grid_size = parent.tile_set.tile_size.x
-	
+	z_index = 2
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -69,4 +70,8 @@ func start(pos):
 func _on_body_entered(body: Node2D) -> void:
 	print(body.name)
 	if body.name.substr(0,3) == "Car":
+		hide()
 		car_hit.emit()
+		$CollisionShape2D.set_deferred("disabled",true)
+	if body.name.substr(0,3) == "Log":
+		log_hit.emit(body)

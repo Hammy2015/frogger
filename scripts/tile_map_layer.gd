@@ -1,11 +1,15 @@
 extends TileMapLayer
 
 @onready var frogger_ref = $Frogger
+var frog_on_log_ref
+
 const CAR_VELOCITY = 300
 const CAR_MIN_TIME = 2
 const CAR_MAX_TIME = 7
 
 const LOG_VELOCITY = 300
+const LOG_MIN_TIME = 2
+const LOG_MAX_TIME = 5
 
 @export var car_scene: PackedScene
 @export var log_scene: PackedScene
@@ -19,8 +23,13 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$Log1Path/PathFollow2D.progress += delta * LOG_VELOCITY
-	pass
+	
+	if frog_on_log_ref:
+		var frog_pos = frogger_ref.position
+		frog_pos = Vector2(frog_pos.x + delta * frog_on_log_ref.linear_velocity.x, frog_pos.y)
+		frogger_ref.position = frog_pos
+	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0):
+		game_over()
 
 func new_game():
 	get_tree().call_group("mobs", "queue_free")
@@ -30,6 +39,10 @@ func new_game():
 	$Car4Timer.start()
 	$Car5Timer.start()
 	$Log1Timer.start()
+	$Log2Timer.start()
+	$Log3Timer.start()
+	$Log4Timer.start()
+	$Log5Timer.start()
 
 func request_move(unit, direction: Vector2i):
 	var cell_start = local_to_map(unit.position)
@@ -62,30 +75,38 @@ func spawn_car(car_number, pointer: Marker2D):
 	
 	add_child(car)
 
-func spawn_log(log_number, path: PathFollow2D):
-	var log = []
-	#first log
-	log.append(log_scene.instantiate())
+func spawn_log(log_number, pointer: Marker2D):
+	var log = log_scene.instantiate()
 	
+	log.position = pointer.position
+	var velocity
 	if log_number % 2 == 1:
-		log[0].set_type("right")
+		velocity = Vector2(CAR_VELOCITY,0)
 	else:
-		log[0].set_type("left")
+		velocity = Vector2(CAR_VELOCITY * -1, 0)
+	log.linear_velocity = velocity
 	
-	log.append(log_scene.instantiate())
-	log[1].set_type("middle")
+	add_child(log)
 	
-	log.append(log_scene.instantiate())	
-	if log_number % 2 == 1:
-		log[2].set_type("left")
-	else:
-		log[2].set_type("right")
-	
-	for x in log:
-		# spawn log section, then await till section has moved enough that next one can spawn
-		$Log1Path/PathFollow2D.add_child(x)
-		$Log1SecTimer.start()
-		await $Log1SecTimer.timeout
+	#if log_number % 2 == 1:
+		#log[0].set_type("right")
+	#else:
+		#log[0].set_type("left")
+	#
+	#log.append(log_scene.instantiate())
+	#log[1].set_type("middle")
+	#
+	#log.append(log_scene.instantiate())	
+	#if log_number % 2 == 1:
+		#log[2].set_type("left")
+	#else:
+		#log[2].set_type("right")
+	#
+	#for x in log:
+		## spawn log section, then await till section has moved enough that next one can spawn
+		#$Log1Path/PathFollow2D.add_child(x)
+		#$Log1SecTimer.start()
+		#await $Log1SecTimer.timeout
 
 func game_over():
 	$Car1Timer.stop()
@@ -99,8 +120,7 @@ func _on_car_1_timer_timeout() -> void:
 	$Car1Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
 	$Car1Timer.start()
 
-func _on_frogger_car_hit() -> void:
-	game_over()
+
 
 func _on_car_2_timer_timeout() -> void:
 	spawn_car(2, $Car2Marker)
@@ -126,5 +146,50 @@ func _on_car_5_timer_timeout() -> void:
 
 
 func _on_log_1_timer_timeout() -> void:
-	spawn_log(1,$Log1Path/PathFollow2D)
+	spawn_log(1,$Log1Marker)
+	$Log1Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
+	$Log1Timer.start()
+	pass # Replace with function body.
+
+
+func _on_log_2_timer_timeout() -> void:
+	spawn_log(2,$Log2Marker)
+	$Log2Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
+	$Log2Timer.start()
+	pass # Replace with function body.
+
+
+func _on_log_3_timer_timeout() -> void:
+	spawn_log(3,$Log3Marker)
+	$Log3Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
+	$Log3Timer.start()
+	pass # Replace with function body.
+
+
+func _on_log_4_timer_timeout() -> void:
+	spawn_log(4,$Log4Marker)
+	$Log4Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
+	$Log4Timer.start()
+	pass # Replace with function body.
+
+
+func _on_log_5_timer_timeout() -> void:
+	spawn_log(5,$Log5Marker)
+	$Log5Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
+	$Log5Timer.start()
+	pass # Replace with function body.
+
+
+func _on_frogger_car_hit() -> void:
+	game_over()
+	pass # Replace with function body.
+
+
+func _on_frogger_log_hit(body: Node2D) -> void:
+	frog_on_log_ref = body
+	pass # Replace with function body.
+
+
+func _on_frogger_body_exited(body: Node2D) -> void:
+	frog_on_log_ref = null
 	pass # Replace with function body.
