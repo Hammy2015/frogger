@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0216uqlr7hx3"
-path="res://.godot/imported/frogger_log_middle.png-8987879f0544a6568880242cba446855.ctex"
+uid="uid://cq88eobrlxqqa"
+path="res://.godot/imported/frogger_log.png-5b72774456e0f4ed90edf08bb3c4cd66.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/frogger_log_middle.png"
-dest_files=["res://.godot/imported/frogger_log_middle.png-8987879f0544a6568880242cba446855.ctex"]
+source_file="res://assets/frogger_log.png"
+dest_files=["res://.godot/imported/frogger_log.png-5b72774456e0f4ed90edf08bb3c4cd66.ctex"]
 
 [params]
 
