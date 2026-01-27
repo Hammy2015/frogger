@@ -3,13 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://cgklook63bifx" path="res://assets/frogger_goal.png" id="1_jbojv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sx1j4"]
-size = Vector2(102, 98)
+size = Vector2(98, 87)
 
-[node name="goal" type="RigidBody2D"]
+[node name="Area2D" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -2.5)
+shape = SubResource("RectangleShape2D_sx1j4")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_jbojv")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(1, 0)
-shape = SubResource("RectangleShape2D_sx1j4")

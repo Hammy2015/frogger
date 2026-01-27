@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dj3g50fxofjul"]
+
+[node name="HUD" type="CanvasLayer"]
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_right = 149.0
+offset_bottom = 35.0
+text = "0"

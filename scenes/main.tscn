@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://b68ughfrsxwli"]
+[gd_scene load_steps=7 format=3 uid="uid://b68ughfrsxwli"]
 
 [ext_resource type="PackedScene" uid="uid://bxm41mm30uuka" path="res://scenes/tile_map_layer.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://3yjpjagorucl" path="res://scenes/frogger.tscn" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://p36q5hjtngnp" path="res://scripts/tile_map_layer.gd" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bkd8lxdcjmmri" path="res://scenes/car_1.tscn" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://ccayvft4x600k" path="res://scenes/log.tscn" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dj3g50fxofjul" path="res://scenes/hud.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node2D"]
 
@@ -64,6 +65,11 @@ position = Vector2(1349, 486)
 
 [node name="Log5Marker" type="Marker2D" parent="TileMapLayer"]
 position = Vector2(-161, 594)
+
+[node name="ScoreTimer" type="Timer" parent="TileMapLayer"]
+wait_time = 90.0
+
+[node name="HUD" parent="." instance=ExtResource("6_tefeu")]
 
 [connection signal="body_exited" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_body_exited"]
 [connection signal="car_hit" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_car_hit"]

@@ -70,8 +70,13 @@ func start(pos):
 func _on_body_entered(body: Node2D) -> void:
 	print(body.name)
 	if body.name.substr(0,3) == "Car":
-		hide()
+		death()
 		car_hit.emit()
-		$CollisionShape2D.set_deferred("disabled",true)
 	if body.name.substr(0,3) == "Log":
 		log_hit.emit(body)
+
+func death():
+	hide()
+	car_hit.emit()
+	$CollisionShape2D.set_deferred("disabled",true)
+	

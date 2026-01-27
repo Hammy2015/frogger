@@ -2,6 +2,7 @@ extends TileMapLayer
 
 @onready var frogger_ref = $Frogger
 var frog_on_log_ref
+var water_check
 
 const CAR_VELOCITY = 300
 const CAR_MIN_TIME = 2
@@ -28,7 +29,11 @@ func _process(delta: float) -> void:
 		var frog_pos = frogger_ref.position
 		frog_pos = Vector2(frog_pos.x + delta * frog_on_log_ref.linear_velocity.x, frog_pos.y)
 		frogger_ref.position = frog_pos
-	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0):
+		water_check = false
+	#Added below two because first frame moving to water does not register collission so added water_check to see if player has been on water more than one frame
+	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and !water_check:
+		water_check = true
+	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and water_check:
 		game_over()
 
 func new_game():
@@ -114,6 +119,11 @@ func game_over():
 	$Car3Timer.stop()
 	$Car4Timer.stop()
 	$Car5Timer.stop()
+	$Log1Timer.stop()
+	$Log2Timer.stop()
+	$Log3Timer.stop()
+	$Log4Timer.stop()
+	$Log5Timer.stop()
 
 func _on_car_1_timer_timeout() -> void:
 	spawn_car(1, $Car1Marker)
