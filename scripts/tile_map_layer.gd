@@ -34,20 +34,11 @@ func _process(delta: float) -> void:
 	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and !water_check:
 		water_check = true
 	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and water_check:
-		game_over()
+		stop_timers()
 
 func new_game():
 	get_tree().call_group("mobs", "queue_free")
-	$Car1Timer.start()
-	$Car2Timer.start()
-	$Car3Timer.start()
-	$Car4Timer.start()
-	$Car5Timer.start()
-	$Log1Timer.start()
-	$Log2Timer.start()
-	$Log3Timer.start()
-	$Log4Timer.start()
-	$Log5Timer.start()
+	start_timers()
 
 func request_move(unit, direction: Vector2i):
 	var cell_start = local_to_map(unit.position)
@@ -81,6 +72,7 @@ func spawn_car(car_number, pointer: Marker2D):
 	add_child(car)
 
 func spawn_log(log_number, pointer: Marker2D):
+	#Creates new log in given marker
 	var log = log_scene.instantiate()
 	
 	log.position = pointer.position
@@ -92,106 +84,118 @@ func spawn_log(log_number, pointer: Marker2D):
 	log.linear_velocity = velocity
 	
 	add_child(log)
-	
-	#if log_number % 2 == 1:
-		#log[0].set_type("right")
-	#else:
-		#log[0].set_type("left")
-	#
-	#log.append(log_scene.instantiate())
-	#log[1].set_type("middle")
-	#
-	#log.append(log_scene.instantiate())	
-	#if log_number % 2 == 1:
-		#log[2].set_type("left")
-	#else:
-		#log[2].set_type("right")
-	#
-	#for x in log:
-		## spawn log section, then await till section has moved enough that next one can spawn
-		#$Log1Path/PathFollow2D.add_child(x)
-		#$Log1SecTimer.start()
-		#await $Log1SecTimer.timeout
 
-func game_over():
-	$Car1Timer.stop()
-	$Car2Timer.stop()
-	$Car3Timer.stop()
-	$Car4Timer.stop()
-	$Car5Timer.stop()
-	$Log1Timer.stop()
-	$Log2Timer.stop()
-	$Log3Timer.stop()
-	$Log4Timer.stop()
-	$Log5Timer.stop()
+func start_timers():
+	$Cars/Car1Timer.start()
+	$Cars/Car2Timer.start()
+	$Cars/Car3Timer.start()
+	$Cars/Car4Timer.start()
+	$Cars/Car5Timer.start()
+	$Logs/Log1Timer.start()
+	$Logs/Log2Timer.start()
+	$Logs/Log3Timer.start()
+	$Logs/Log4Timer.start()
+	$Logs/Log5Timer.start()
+	#used to start spawning cars and logs
+	
+
+func stop_timers():
+	#used to stop spawning cars and logs
+	$Cars/Car1Timer.stop()
+	$Cars/Car2Timer.stop()
+	$Cars/Car3Timer.stop()
+	$Cars/Car4Timer.stop()
+	$Cars/Car5Timer.stop()
+	$Logs/Log1Timer.stop()
+	$Logs/Log2Timer.stop()
+	$Logs/Log3Timer.stop()
+	$Logs/Log4Timer.stop()
+	$Logs/Log5Timer.stop()
+
+func goal_reached():
+	#TODO: get score based on time left on score timer
+	if !$Goals/goal1.active && !$Goals/goal2.active && !$Goals/goal3.active && !$Goals/goal4.active && !$Goals/goal5.active:
+		game_over(true)
+
+func game_over(result: bool):
+	stop_timers()
+	#TODO: finalize score based on time left on score timer and goals reached
+	#TODO: Move back to the main menu
+	if result:
+		#TODO: anything that might happen for winning
+		pass
+	else:
+		#TODO: anything that might happen for losing
+		pass
+	pass
 
 func _on_car_1_timer_timeout() -> void:
-	spawn_car(1, $Car1Marker)
-	$Car1Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
-	$Car1Timer.start()
-
+	spawn_car(1, $Cars/Car1Marker)
+	$Cars/Car1Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
+	$Cars/Car1Timer.start()
 
 
 func _on_car_2_timer_timeout() -> void:
-	spawn_car(2, $Car2Marker)
-	$Car2Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
-	$Car2Timer.start()
+	spawn_car(2, $Cars/Car2Marker)
+	$Cars/Car2Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
+	$Cars/Car2Timer.start()
+
 
 func _on_car_3_timer_timeout() -> void:
-	spawn_car(3, $Car3Marker)
-	$Car3Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
-	$Car3Timer.start()
+	spawn_car(3, $Cars/Car3Marker)
+	$Cars/Car3Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
+	$Cars/Car3Timer.start()
 
 
 func _on_car_4_timer_timeout() -> void:
-	spawn_car(4, $Car4Marker)
-	$Car4Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
-	$Car4Timer.start()
+	spawn_car(4, $Cars/Car4Marker)
+	$Cars/Car4Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
+	$Cars/Car4Timer.start()
 
 
 func _on_car_5_timer_timeout() -> void:
-	spawn_car(5, $Car5Marker)
-	$Car5Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
-	$Car5Timer.start()
+	spawn_car(5, $Cars/Car5Marker)
+	$Cars/Car5Timer.wait_time = randf_range(CAR_MIN_TIME, CAR_MAX_TIME)
+	$Cars/Car5Timer.start()
 
 
 func _on_log_1_timer_timeout() -> void:
-	spawn_log(1,$Log1Marker)
-	$Log1Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
-	$Log1Timer.start()
+	spawn_log(1,$Logs/Log1Marker)
+	$Logs/Log1Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
+	$Logs/Log1Timer.start()
 	pass # Replace with function body.
 
 
 func _on_log_2_timer_timeout() -> void:
-	spawn_log(2,$Log2Marker)
-	$Log2Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
-	$Log2Timer.start()
+	spawn_log(2,$Logs/Log2Marker)
+	$Logs/Log2Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
+	$Logs/Log2Timer.start()
 	pass # Replace with function body.
 
 
 func _on_log_3_timer_timeout() -> void:
-	spawn_log(3,$Log3Marker)
-	$Log3Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
-	$Log3Timer.start()
+	spawn_log(3,$Logs/Log3Marker)
+	$Logs/Log3Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
+	$Logs/Log3Timer.start()
 	pass # Replace with function body.
 
 
 func _on_log_4_timer_timeout() -> void:
-	spawn_log(4,$Log4Marker)
-	$Log4Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
-	$Log4Timer.start()
+	spawn_log(4,$Logs/Log4Marker)
+	$Logs/Log4Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
+	$Logs/Log4Timer.start()
 	pass # Replace with function body.
 
 
 func _on_log_5_timer_timeout() -> void:
-	spawn_log(5,$Log5Marker)
-	$Log5Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
-	$Log5Timer.start()
+	spawn_log(5,$Logs/Log5Marker)
+	$Logs/Log5Timer.wait_time = randf_range(LOG_MIN_TIME, LOG_MAX_TIME)
+	$Logs/Log5Timer.start()
 	pass # Replace with function body.
 
 
 func _on_frogger_car_hit() -> void:
-	game_over()
+	stop_timers()
 	pass # Replace with function body.
 
 
