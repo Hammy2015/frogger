@@ -4,6 +4,8 @@ extends TileMapLayer
 var frog_on_log_ref
 var water_check
 
+var score
+
 const CAR_VELOCITY = 300
 const CAR_MIN_TIME = 2
 const CAR_MAX_TIME = 7
@@ -17,8 +19,9 @@ const LOG_MAX_TIME = 5
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	score = 0
 	frogger_ref.position = Vector2(108 * 6 - 54, 108 * 13 - 54)
-	new_game()
+	reset()
 	pass # Replace with function body.
 
 
@@ -36,15 +39,17 @@ func _process(delta: float) -> void:
 	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and water_check:
 		stop_timers()
 
-func new_game():
+func reset():
 	get_tree().call_group("mobs", "queue_free")
 	start_timers()
 
 func request_move(unit, direction: Vector2i):
+	# Takes unit, direction, checks if given unit can move in the given direction 1 space
+	# TODO: Could be changed to be recursive and move multiple spaces one direction
+	
 	var cell_start = local_to_map(unit.position)
 	var cell_target = cell_start + direction
 	
-	#var cell_tile_id = get_cell_source_id(cell_target)
 	var cell_tile_id = get_cell_atlas_coords(cell_target)
 
 	if cell_tile_id == Vector2i(-1,-1):
@@ -57,7 +62,7 @@ func request_move(unit, direction: Vector2i):
 		print("No Tile Found")
 
 func spawn_car(car_number, pointer: Marker2D):
-	#Creates car in given spot (Marker2D)
+	# Creates car in given spot (Marker2D)
 	var car = car_scene.instantiate()
 	
 	car.position = pointer.position
@@ -72,7 +77,7 @@ func spawn_car(car_number, pointer: Marker2D):
 	add_child(car)
 
 func spawn_log(log_number, pointer: Marker2D):
-	#Creates new log in given marker
+	# Creates new log in given marker
 	var log = log_scene.instantiate()
 	
 	log.position = pointer.position
@@ -113,9 +118,12 @@ func stop_timers():
 	$Logs/Log5Timer.stop()
 
 func goal_reached():
-	#TODO: get score based on time left on score timer
+	# Give 1000 points per goal reached
+	score += 1000 #+ score_timer.time_left() * 20
+	# Checks if any goals are active, if not, then go to game_over()
 	if !$Goals/goal1.active && !$Goals/goal2.active && !$Goals/goal3.active && !$Goals/goal4.active && !$Goals/goal5.active:
 		game_over(true)
+	
 
 func game_over(result: bool):
 	stop_timers()
@@ -123,6 +131,7 @@ func game_over(result: bool):
 	#TODO: Move back to the main menu
 	if result:
 		#TODO: anything that might happen for winning
+		# score += score_timer.time_left() * 100
 		pass
 	else:
 		#TODO: anything that might happen for losing
