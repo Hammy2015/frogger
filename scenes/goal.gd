@@ -1,9 +1,10 @@
 extends Area2D
 
-@onready var active = true
+@export var active = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	name = "Goal"
 	pass # Replace with function body.
 
 
@@ -13,7 +14,9 @@ func _process(delta: float) -> void:
 
 func achieved():
 	hide()
-	$CollisionShape2D.set_deferred("disabled",true)
+	print($CollisionShape2D.disabled)
+	#$CollisionShape2D.set_deferred("disabled",true)
+	$CollisionShape2D.disabled = true
 	active = false
 
 func get_active():

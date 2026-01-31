@@ -1,8 +1,18 @@
-[gd_scene format=3 uid="uid://dj3g50fxofjul"]
+[gd_scene load_steps=2 format=3 uid="uid://dj3g50fxofjul"]
+
+[ext_resource type="Script" uid="uid://dewrjgvtqel6n" path="res://scenes/hud.gd" id="1_ahhtf"]
 
 [node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_ahhtf")
 
 [node name="ScoreLabel" type="Label" parent="."]
 offset_right = 149.0
 offset_bottom = 35.0
+text = "0"
+
+[node name="TimerLabel" type="Label" parent="."]
+offset_left = 1145.0
+offset_top = 1.0
+offset_right = 1185.0
+offset_bottom = 24.0
 text = "0"

@@ -3,8 +3,10 @@ extends TileMapLayer
 @onready var frogger_ref = $Frogger
 var frog_on_log_ref
 var water_check
+var water_check_arr
 
 var score
+var goals
 
 const CAR_VELOCITY = 300
 const CAR_MIN_TIME = 2
@@ -19,27 +21,45 @@ const LOG_MAX_TIME = 5
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	water_check_arr = []
+	goals = []
+	for x in $Goals.get_children():
+		goals.append(x)
 	score = 0
-	frogger_ref.position = Vector2(108 * 6 - 54, 108 * 13 - 54)
 	reset()
-	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	$"../HUD".update_time($ScoreTimer.time_left)
 	
+	#if frog_on_log_ref:
+		#var frog_pos = frogger_ref.position
+		#frog_pos = Vector2(frog_pos.x + delta * frog_on_log_ref.linear_velocity.x, frog_pos.y)
+		#frogger_ref.position = frog_pos
+		#water_check = false
+	##Added below two because first frame moving to water does not register collission so added water_check to see if player has been on water more than one frame
+	#elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and !water_check:
+		#water_check = true
+	#elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and water_check:
+		#stop_timers()
+	#changing this process to see if I can get this to work for more than 1 frame
 	if frog_on_log_ref:
 		var frog_pos = frogger_ref.position
 		frog_pos = Vector2(frog_pos.x + delta * frog_on_log_ref.linear_velocity.x, frog_pos.y)
 		frogger_ref.position = frog_pos
-		water_check = false
-	#Added below two because first frame moving to water does not register collission so added water_check to see if player has been on water more than one frame
-	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and !water_check:
-		water_check = true
-	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and water_check:
-		stop_timers()
+		water_check_arr = []
+	
+	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and water_check_arr.size() <= 10:
+		water_check_arr.append(true)
+	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and water_check_arr.size() > 10:
+		game_over(false)
+		#stop_timers()
+	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) != Vector2i(0,0):
+		water_check_arr = []
 
 func reset():
+	frogger_ref.position = Vector2(108 * 6 - 54, 108 * 13 - 54)
 	get_tree().call_group("mobs", "queue_free")
 	start_timers()
 
@@ -91,6 +111,7 @@ func spawn_log(log_number, pointer: Marker2D):
 	add_child(log)
 
 func start_timers():
+	#used to start spawning cars and logs
 	$Cars/Car1Timer.start()
 	$Cars/Car2Timer.start()
 	$Cars/Car3Timer.start()
@@ -101,7 +122,7 @@ func start_timers():
 	$Logs/Log3Timer.start()
 	$Logs/Log4Timer.start()
 	$Logs/Log5Timer.start()
-	#used to start spawning cars and logs
+	$ScoreTimer.start()
 	
 
 func stop_timers():
@@ -116,14 +137,29 @@ func stop_timers():
 	$Logs/Log3Timer.stop()
 	$Logs/Log4Timer.stop()
 	$Logs/Log5Timer.stop()
+	$ScoreTimer.stop()
 
 func goal_reached():
 	# Give 1000 points per goal reached
-	score += 1000 #+ score_timer.time_left() * 20
+	score += 1000 + $ScoreTimer.time_left * 20
 	# Checks if any goals are active, if not, then go to game_over()
-	if !$Goals/goal1.active && !$Goals/goal2.active && !$Goals/goal3.active && !$Goals/goal4.active && !$Goals/goal5.active:
+	#if !$Goals/goal1.active && !$Goals/goal2.active && !$Goals/goal3.active && !$Goals/goal4.active && !$Goals/goal5.active:
+		#game_over(true)
+	#else:
+		#reset()
+	
+	#hopefully improved version of checking if any goals are active
+	var check = []
+	for x in goals:
+		check.append(x.active)
+	
+	if check.has(true):
+		reset()
+	else:
 		game_over(true)
 	
+	
+	$"../HUD".update_score(score)
 
 func game_over(result: bool):
 	stop_timers()
@@ -131,7 +167,7 @@ func game_over(result: bool):
 	#TODO: Move back to the main menu
 	if result:
 		#TODO: anything that might happen for winning
-		# score += score_timer.time_left() * 100
+		score += $ScoreTimer.time_left * 100
 		pass
 	else:
 		#TODO: anything that might happen for losing
@@ -213,6 +249,17 @@ func _on_frogger_log_hit(body: Node2D) -> void:
 	pass # Replace with function body.
 
 
+func _on_frogger_goal_hit(body: Node2D) -> void:
+	body.achieved()
+	goal_reached()
+	pass # Replace with function body.
+
+
 func _on_frogger_body_exited(body: Node2D) -> void:
 	frog_on_log_ref = null
+	pass # Replace with function body.
+
+
+func _on_score_timer_timeout() -> void:
+	game_over(false)
 	pass # Replace with function body.

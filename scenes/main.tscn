@@ -95,7 +95,9 @@ position = Vector2(-54, 1242)
 
 [connection signal="body_exited" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_body_exited"]
 [connection signal="car_hit" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_car_hit"]
+[connection signal="goal_hit" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_goal_hit"]
 [connection signal="log_hit" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_log_hit"]
+[connection signal="timeout" from="TileMapLayer/ScoreTimer" to="TileMapLayer" method="_on_score_timer_timeout"]
 [connection signal="timeout" from="TileMapLayer/Logs/Log1Timer" to="TileMapLayer" method="_on_log_1_timer_timeout"]
 [connection signal="timeout" from="TileMapLayer/Logs/Log2Timer" to="TileMapLayer" method="_on_log_2_timer_timeout"]
 [connection signal="timeout" from="TileMapLayer/Logs/Log3Timer" to="TileMapLayer" method="_on_log_3_timer_timeout"]

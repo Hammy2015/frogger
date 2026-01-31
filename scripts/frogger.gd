@@ -2,6 +2,7 @@ extends Area2D
 
 signal car_hit
 signal log_hit(body: Node2D)
+signal goal_hit(area: Area2D)
 
 var start_pos
 var input_dir
@@ -80,3 +81,9 @@ func death():
 	car_hit.emit()
 	$CollisionShape2D.set_deferred("disabled",true)
 	
+
+
+func _on_area_entered(area: Area2D) -> void:
+	print(area.name)
+	if area.name.substr(0,4) == "Goal":
+		goal_hit.emit(area)
