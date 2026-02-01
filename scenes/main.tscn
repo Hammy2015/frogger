@@ -91,6 +91,10 @@ position = Vector2(1242, 1134)
 [node name="Car5Marker" type="Marker2D" parent="TileMapLayer/Cars"]
 position = Vector2(-54, 1242)
 
+[node name="StartTimer" type="Timer" parent="TileMapLayer"]
+wait_time = 3.0
+one_shot = true
+
 [node name="HUD" parent="." instance=ExtResource("6_tefeu")]
 
 [connection signal="body_exited" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_body_exited"]
@@ -108,3 +112,4 @@ position = Vector2(-54, 1242)
 [connection signal="timeout" from="TileMapLayer/Cars/Car3Timer" to="TileMapLayer" method="_on_car_3_timer_timeout"]
 [connection signal="timeout" from="TileMapLayer/Cars/Car4Timer" to="TileMapLayer" method="_on_car_4_timer_timeout"]
 [connection signal="timeout" from="TileMapLayer/Cars/Car5Timer" to="TileMapLayer" method="_on_car_5_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/StartTimer" to="TileMapLayer" method="_on_start_timer_timeout"]

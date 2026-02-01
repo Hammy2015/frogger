@@ -17,3 +17,6 @@ func update_time(time):
 func update_score(score):
 	var new_score = round(score)
 	$ScoreLabel.text = str(new_score)
+
+func update_message(new_message: String = "Get Ready!"):
+	$MessageLabel.text = str(new_message)

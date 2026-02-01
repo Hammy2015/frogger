@@ -9,6 +9,7 @@ var input_dir
 var grid_size
 
 @onready var parent = get_parent()
+@onready var active = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,7 +21,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	get_input_direction()
-	if input_dir:
+	if input_dir and active:
 		var target_coordinates = parent.request_move(self, input_dir)
 		if target_coordinates:
 			move_to(target_coordinates)
@@ -67,6 +68,13 @@ func start(pos):
 	show()
 	$CollisionShape2D.disabled = false
 
+func death():
+	hide()
+	car_hit.emit()
+	$CollisionShape2D.set_deferred("disabled",true)
+
+func set_active(new_active: bool):
+	active = new_active
 
 func _on_body_entered(body: Node2D) -> void:
 	print(body.name)
@@ -75,12 +83,6 @@ func _on_body_entered(body: Node2D) -> void:
 		car_hit.emit()
 	if body.name.substr(0,3) == "Log":
 		log_hit.emit(body)
-
-func death():
-	hide()
-	car_hit.emit()
-	$CollisionShape2D.set_deferred("disabled",true)
-	
 
 
 func _on_area_entered(area: Area2D) -> void:

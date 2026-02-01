@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pt1ea"]
 size = Vector2(323, 107.375)
 
-[node name="Log" type="RigidBody2D"]
+[node name="Log" type="RigidBody2D" groups=["mobs"]]
 gravity_scale = 0.0
 script = ExtResource("1_pt1ea")
 

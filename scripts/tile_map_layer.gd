@@ -9,8 +9,8 @@ var score
 var goals
 
 const CAR_VELOCITY = 300
-const CAR_MIN_TIME = 2
-const CAR_MAX_TIME = 7
+const CAR_MIN_TIME = 1
+const CAR_MAX_TIME = 5
 
 const LOG_VELOCITY = 300
 const LOG_MIN_TIME = 2
@@ -33,17 +33,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	$"../HUD".update_time($ScoreTimer.time_left)
 	
-	#if frog_on_log_ref:
-		#var frog_pos = frogger_ref.position
-		#frog_pos = Vector2(frog_pos.x + delta * frog_on_log_ref.linear_velocity.x, frog_pos.y)
-		#frogger_ref.position = frog_pos
-		#water_check = false
 	##Added below two because first frame moving to water does not register collission so added water_check to see if player has been on water more than one frame
-	#elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and !water_check:
-		#water_check = true
-	#elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and water_check:
-		#stop_timers()
-	#changing this process to see if I can get this to work for more than 1 frame
 	if frog_on_log_ref:
 		var frog_pos = frogger_ref.position
 		frog_pos = Vector2(frog_pos.x + delta * frog_on_log_ref.linear_velocity.x, frog_pos.y)
@@ -51,6 +41,8 @@ func _process(delta: float) -> void:
 		water_check_arr = []
 	
 	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and water_check_arr.size() <= 10:
+		#TODO: Issue seems to be that frogger is getting on the log and then collission is not detecting
+		print(water_check_arr.size())
 		water_check_arr.append(true)
 	elif get_cell_atlas_coords(local_to_map(frogger_ref.position)) == Vector2i(0,0) and water_check_arr.size() > 10:
 		game_over(false)
@@ -59,6 +51,8 @@ func _process(delta: float) -> void:
 		water_check_arr = []
 
 func reset():
+	$"../HUD".update_message()
+	frogger_ref.set_active(false)
 	frogger_ref.position = Vector2(108 * 6 - 54, 108 * 13 - 54)
 	get_tree().call_group("mobs", "queue_free")
 	start_timers()
@@ -112,16 +106,17 @@ func spawn_log(log_number, pointer: Marker2D):
 
 func start_timers():
 	#used to start spawning cars and logs
-	$Cars/Car1Timer.start()
-	$Cars/Car2Timer.start()
-	$Cars/Car3Timer.start()
-	$Cars/Car4Timer.start()
-	$Cars/Car5Timer.start()
-	$Logs/Log1Timer.start()
-	$Logs/Log2Timer.start()
-	$Logs/Log3Timer.start()
-	$Logs/Log4Timer.start()
-	$Logs/Log5Timer.start()
+	$StartTimer.start()
+	$Cars/Car1Timer.start(CAR_MIN_TIME)
+	$Cars/Car2Timer.start(CAR_MIN_TIME)
+	$Cars/Car3Timer.start(CAR_MIN_TIME)
+	$Cars/Car4Timer.start(CAR_MIN_TIME)
+	$Cars/Car5Timer.start(CAR_MIN_TIME)
+	$Logs/Log1Timer.start(LOG_MIN_TIME)
+	$Logs/Log2Timer.start(LOG_MIN_TIME)
+	$Logs/Log3Timer.start(LOG_MIN_TIME)
+	$Logs/Log4Timer.start(LOG_MIN_TIME)
+	$Logs/Log5Timer.start(LOG_MIN_TIME)
 	$ScoreTimer.start()
 	
 
@@ -162,7 +157,7 @@ func goal_reached():
 	$"../HUD".update_score(score)
 
 func game_over(result: bool):
-	stop_timers()
+	# stop_timers()
 	#TODO: finalize score based on time left on score timer and goals reached
 	#TODO: Move back to the main menu
 	if result:
@@ -171,6 +166,7 @@ func game_over(result: bool):
 		pass
 	else:
 		#TODO: anything that might happen for losing
+		reset()
 		pass
 	pass
 
@@ -262,4 +258,10 @@ func _on_frogger_body_exited(body: Node2D) -> void:
 
 func _on_score_timer_timeout() -> void:
 	game_over(false)
+	pass # Replace with function body.
+
+
+func _on_start_timer_timeout() -> void:
+	frogger_ref.set_active(true)
+	$"../HUD".update_message(" ")
 	pass # Replace with function body.
