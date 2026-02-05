@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://b68ughfrsxwli"]
+[gd_scene load_steps=8 format=3 uid="uid://b68ughfrsxwli"]
 
 [ext_resource type="PackedScene" uid="uid://bxm41mm30uuka" path="res://scenes/tile_map_layer.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://3yjpjagorucl" path="res://scenes/frogger.tscn" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://p36q5hjtngnp" path="res://scripts/tile_map_layer.gd" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bkd8lxdcjmmri" path="res://scenes/car_1.tscn" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://ccayvft4x600k" path="res://scenes/log.tscn" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://b7w85wab46aud" path="res://scenes/goal.tscn" id="6_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://dj3g50fxofjul" path="res://scenes/hud.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node2D"]
@@ -16,71 +17,99 @@ log_scene = ExtResource("4_tbgi4")
 
 [node name="Frogger" parent="TileMapLayer" instance=ExtResource("2_0wfyh")]
 
-[node name="Car1Timer" type="Timer" parent="TileMapLayer"]
-
-[node name="Car2Timer" type="Timer" parent="TileMapLayer"]
-
-[node name="Car3Timer" type="Timer" parent="TileMapLayer"]
-
-[node name="Car4Timer" type="Timer" parent="TileMapLayer"]
-
-[node name="Car5Timer" type="Timer" parent="TileMapLayer"]
-
-[node name="Car1Marker" type="Marker2D" parent="TileMapLayer"]
-position = Vector2(-50, 810)
-
-[node name="Car2Marker" type="Marker2D" parent="TileMapLayer"]
-position = Vector2(1242, 918)
-
-[node name="Car3Marker" type="Marker2D" parent="TileMapLayer"]
-position = Vector2(-54, 1026)
-
-[node name="Car4Marker" type="Marker2D" parent="TileMapLayer"]
-position = Vector2(1242, 1134)
-
-[node name="Car5Marker" type="Marker2D" parent="TileMapLayer"]
-position = Vector2(-54, 1242)
-
-[node name="Log1Timer" type="Timer" parent="TileMapLayer"]
-
-[node name="Log2Timer" type="Timer" parent="TileMapLayer"]
-
-[node name="Log3Timer" type="Timer" parent="TileMapLayer"]
-
-[node name="Log4Timer" type="Timer" parent="TileMapLayer"]
-
-[node name="Log5Timer" type="Timer" parent="TileMapLayer"]
-
-[node name="Log1Marker" type="Marker2D" parent="TileMapLayer"]
-position = Vector2(-161, 162)
-
-[node name="Log2Marker" type="Marker2D" parent="TileMapLayer"]
-position = Vector2(1349, 270)
-
-[node name="Log3Marker" type="Marker2D" parent="TileMapLayer"]
-position = Vector2(-161, 378)
-
-[node name="Log4Marker" type="Marker2D" parent="TileMapLayer"]
-position = Vector2(1349, 486)
-
-[node name="Log5Marker" type="Marker2D" parent="TileMapLayer"]
-position = Vector2(-161, 594)
-
 [node name="ScoreTimer" type="Timer" parent="TileMapLayer"]
 wait_time = 90.0
+
+[node name="Goals" type="Node2D" parent="TileMapLayer"]
+
+[node name="goal1" parent="TileMapLayer/Goals" instance=ExtResource("6_o6xl0")]
+position = Vector2(1026, 50)
+
+[node name="goal2" parent="TileMapLayer/Goals" instance=ExtResource("6_o6xl0")]
+position = Vector2(810, 50)
+
+[node name="goal3" parent="TileMapLayer/Goals" instance=ExtResource("6_o6xl0")]
+position = Vector2(594, 50)
+
+[node name="goal4" parent="TileMapLayer/Goals" instance=ExtResource("6_o6xl0")]
+position = Vector2(378, 50)
+
+[node name="goal5" parent="TileMapLayer/Goals" instance=ExtResource("6_o6xl0")]
+position = Vector2(162, 50)
+
+[node name="Logs" type="Node2D" parent="TileMapLayer"]
+
+[node name="Log1Marker" type="Marker2D" parent="TileMapLayer/Logs"]
+position = Vector2(-161, 162)
+
+[node name="Log2Marker" type="Marker2D" parent="TileMapLayer/Logs"]
+position = Vector2(1349, 270)
+
+[node name="Log3Marker" type="Marker2D" parent="TileMapLayer/Logs"]
+position = Vector2(-161, 378)
+
+[node name="Log4Marker" type="Marker2D" parent="TileMapLayer/Logs"]
+position = Vector2(1349, 486)
+
+[node name="Log5Marker" type="Marker2D" parent="TileMapLayer/Logs"]
+position = Vector2(-161, 594)
+
+[node name="Log1Timer" type="Timer" parent="TileMapLayer/Logs"]
+
+[node name="Log2Timer" type="Timer" parent="TileMapLayer/Logs"]
+
+[node name="Log3Timer" type="Timer" parent="TileMapLayer/Logs"]
+
+[node name="Log4Timer" type="Timer" parent="TileMapLayer/Logs"]
+
+[node name="Log5Timer" type="Timer" parent="TileMapLayer/Logs"]
+
+[node name="Cars" type="Node" parent="TileMapLayer"]
+
+[node name="Car1Timer" type="Timer" parent="TileMapLayer/Cars"]
+
+[node name="Car2Timer" type="Timer" parent="TileMapLayer/Cars"]
+
+[node name="Car3Timer" type="Timer" parent="TileMapLayer/Cars"]
+
+[node name="Car4Timer" type="Timer" parent="TileMapLayer/Cars"]
+
+[node name="Car5Timer" type="Timer" parent="TileMapLayer/Cars"]
+
+[node name="Car1Marker" type="Marker2D" parent="TileMapLayer/Cars"]
+position = Vector2(-50, 810)
+
+[node name="Car2Marker" type="Marker2D" parent="TileMapLayer/Cars"]
+position = Vector2(1242, 918)
+
+[node name="Car3Marker" type="Marker2D" parent="TileMapLayer/Cars"]
+position = Vector2(-54, 1026)
+
+[node name="Car4Marker" type="Marker2D" parent="TileMapLayer/Cars"]
+position = Vector2(1242, 1134)
+
+[node name="Car5Marker" type="Marker2D" parent="TileMapLayer/Cars"]
+position = Vector2(-54, 1242)
+
+[node name="StartTimer" type="Timer" parent="TileMapLayer"]
+wait_time = 3.0
+one_shot = true
 
 [node name="HUD" parent="." instance=ExtResource("6_tefeu")]
 
 [connection signal="body_exited" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_body_exited"]
 [connection signal="car_hit" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_car_hit"]
+[connection signal="goal_hit" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_goal_hit"]
 [connection signal="log_hit" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_log_hit"]
-[connection signal="timeout" from="TileMapLayer/Car1Timer" to="TileMapLayer" method="_on_car_1_timer_timeout"]
-[connection signal="timeout" from="TileMapLayer/Car2Timer" to="TileMapLayer" method="_on_car_2_timer_timeout"]
-[connection signal="timeout" from="TileMapLayer/Car3Timer" to="TileMapLayer" method="_on_car_3_timer_timeout"]
-[connection signal="timeout" from="TileMapLayer/Car4Timer" to="TileMapLayer" method="_on_car_4_timer_timeout"]
-[connection signal="timeout" from="TileMapLayer/Car5Timer" to="TileMapLayer" method="_on_car_5_timer_timeout"]
-[connection signal="timeout" from="TileMapLayer/Log1Timer" to="TileMapLayer" method="_on_log_1_timer_timeout"]
-[connection signal="timeout" from="TileMapLayer/Log2Timer" to="TileMapLayer" method="_on_log_2_timer_timeout"]
-[connection signal="timeout" from="TileMapLayer/Log3Timer" to="TileMapLayer" method="_on_log_3_timer_timeout"]
-[connection signal="timeout" from="TileMapLayer/Log4Timer" to="TileMapLayer" method="_on_log_4_timer_timeout"]
-[connection signal="timeout" from="TileMapLayer/Log5Timer" to="TileMapLayer" method="_on_log_5_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/ScoreTimer" to="TileMapLayer" method="_on_score_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Logs/Log1Timer" to="TileMapLayer" method="_on_log_1_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Logs/Log2Timer" to="TileMapLayer" method="_on_log_2_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Logs/Log3Timer" to="TileMapLayer" method="_on_log_3_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Logs/Log4Timer" to="TileMapLayer" method="_on_log_4_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Logs/Log5Timer" to="TileMapLayer" method="_on_log_5_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Cars/Car1Timer" to="TileMapLayer" method="_on_car_1_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Cars/Car2Timer" to="TileMapLayer" method="_on_car_2_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Cars/Car3Timer" to="TileMapLayer" method="_on_car_3_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Cars/Car4Timer" to="TileMapLayer" method="_on_car_4_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/Cars/Car5Timer" to="TileMapLayer" method="_on_car_5_timer_timeout"]
+[connection signal="timeout" from="TileMapLayer/StartTimer" to="TileMapLayer" method="_on_start_timer_timeout"]

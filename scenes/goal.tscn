@@ -1,11 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://b7w85wab46aud"]
+[gd_scene load_steps=4 format=3 uid="uid://b7w85wab46aud"]
 
 [ext_resource type="Texture2D" uid="uid://cgklook63bifx" path="res://assets/frogger_goal.png" id="1_jbojv"]
+[ext_resource type="Script" uid="uid://d2qufsmdc6ygn" path="res://scenes/goal.gd" id="1_sx1j4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sx1j4"]
 size = Vector2(98, 87)
 
-[node name="Area2D" type="Area2D"]
+[node name="goal" type="Area2D"]
+script = ExtResource("1_sx1j4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, -2.5)

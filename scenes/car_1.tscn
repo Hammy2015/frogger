@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ryfl"]
 size = Vector2(200, 97)
 
-[node name="Car1" type="RigidBody2D"]
+[node name="Car1" type="RigidBody2D" groups=["mobs"]]
 collision_mask = 0
 mass = 0.001
 gravity_scale = 0.0
