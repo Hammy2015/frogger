@@ -8,13 +8,13 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_o6omq")
+"texture": ExtResource("2_1t0a8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_1t0a8")
+"texture": ExtResource("1_o6omq")
 }],
 "loop": true,
-"name": &"default",
+"name": &"walk",
 "speed": 5.0
 }]
 
@@ -28,8 +28,7 @@ script = ExtResource("1_1t0a8")
 light_mask = 3
 visibility_layer = 3
 sprite_frames = SubResource("SpriteFrames_251v8")
-frame = 1
-frame_progress = 0.5310302
+animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(1.5, 5.5)

@@ -4,12 +4,15 @@ signal car_hit
 signal log_hit(body: Node2D)
 signal goal_hit(area: Area2D)
 
+const WALK_ANIMATION_TIME = .5
+
 var start_pos
 var input_dir
 var grid_size
 
 @onready var parent = get_parent()
 @onready var active = false
+@onready var animation_playback = $AnimatedSprite2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -45,20 +48,20 @@ func get_input_direction():
 func move_to(target_coordinates):
 	#TODO: uncomment out code related to animation
 	set_process(false)
-	#var move_direction = (target_coordinates - position).normalized()
 	var move_direction = target_coordinates
 	var target_position = position + Vector2(target_coordinates.x,target_coordinates.y) * grid_size
-	#animation_playback.start("move")
+	#animation_playback.play("walk")
+	animation_playback.play()
 	
-	#var tween := create_tween()
-	#tween.set_ease(Tween.EASE_IN)
+	var tween := create_tween()
+	tween.set_ease(Tween.EASE_IN)
 	var end = $Pivot.position + Vector2(move_direction.x,move_direction.y) * grid_size
-	#tween.tween_property($Pivot, "position", end walk_animation_time)
+	tween.tween_property($Pivot, "position", end, WALK_ANIMATION_TIME)
 	
-	#await tween.finished
+	await tween.finished
 	$Pivot.position = Vector2.ZERO
 	position = target_position
-	#animation_playback.start("idle")
+	animation_playback.stop()
 	
 	set_process(true)
 
