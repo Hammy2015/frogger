@@ -13,7 +13,7 @@ const CAR_MIN_TIME = 1
 const CAR_MAX_TIME = 5
 
 const LOG_VELOCITY = 300
-const LOG_MIN_TIME = 2
+const LOG_MIN_TIME = 2.5
 const LOG_MAX_TIME = 5
 
 @export var car_scene: PackedScene
@@ -107,17 +107,16 @@ func spawn_log(log_number, pointer: Marker2D):
 func start_timers():
 	#used to start spawning cars and logs
 	$StartTimer.start()
-	$Cars/Car1Timer.start(CAR_MIN_TIME)
-	$Cars/Car2Timer.start(CAR_MIN_TIME)
-	$Cars/Car3Timer.start(CAR_MIN_TIME)
-	$Cars/Car4Timer.start(CAR_MIN_TIME)
-	$Cars/Car5Timer.start(CAR_MIN_TIME)
-	$Logs/Log1Timer.start(LOG_MIN_TIME)
-	$Logs/Log2Timer.start(LOG_MIN_TIME)
-	$Logs/Log3Timer.start(LOG_MIN_TIME)
-	$Logs/Log4Timer.start(LOG_MIN_TIME)
-	$Logs/Log5Timer.start(LOG_MIN_TIME)
-	$ScoreTimer.start()
+	$Cars/Car1Timer.start(.5)
+	$Cars/Car2Timer.start(.5)
+	$Cars/Car3Timer.start(.5)
+	$Cars/Car4Timer.start(.5)
+	$Cars/Car5Timer.start(.5)
+	$Logs/Log1Timer.start(.5)
+	$Logs/Log2Timer.start(.5)
+	$Logs/Log3Timer.start(.5)
+	$Logs/Log4Timer.start(.5)
+	$Logs/Log5Timer.start(.5)
 	
 
 func stop_timers():
@@ -132,18 +131,13 @@ func stop_timers():
 	$Logs/Log3Timer.stop()
 	$Logs/Log4Timer.stop()
 	$Logs/Log5Timer.stop()
-	$ScoreTimer.stop()
+	$ScoreTimer.set_paused(true)
 
 func goal_reached():
 	# Give 1000 points per goal reached
 	score += 1000 + $ScoreTimer.time_left * 20
+	stop_timers()
 	# Checks if any goals are active, if not, then go to game_over()
-	#if !$Goals/goal1.active && !$Goals/goal2.active && !$Goals/goal3.active && !$Goals/goal4.active && !$Goals/goal5.active:
-		#game_over(true)
-	#else:
-		#reset()
-	
-	#hopefully improved version of checking if any goals are active
 	var check = []
 	for x in goals:
 		check.append(x.active)
@@ -264,4 +258,8 @@ func _on_score_timer_timeout() -> void:
 func _on_start_timer_timeout() -> void:
 	frogger_ref.set_active(true)
 	$"../HUD".update_message(" ")
+	if $ScoreTimer.is_paused():
+		$ScoreTimer.set_paused(false)
+	else:
+		$ScoreTimer.start()
 	pass # Replace with function body.
