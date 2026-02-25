@@ -13,7 +13,7 @@ const CAR_MIN_TIME = 1
 const CAR_MAX_TIME = 5
 
 const LOG_VELOCITY = 300
-const LOG_MIN_TIME = 2.5
+const LOG_MIN_TIME = 3
 const LOG_MAX_TIME = 5
 
 @export var car_scene: PackedScene
