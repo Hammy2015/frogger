@@ -4,12 +4,15 @@ signal car_hit
 signal log_hit(body: Node2D)
 signal goal_hit(area: Area2D)
 
+const WALK_ANIMATION_TIME = .25
+
 var start_pos
 var input_dir
 var grid_size
 
 @onready var parent = get_parent()
 @onready var active = false
+@onready var animation_playback = $AnimatedSprite2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -43,22 +46,30 @@ func get_input_direction():
 		input_dir = Vector2(1,0)
 
 func move_to(target_coordinates):
-	#TODO: uncomment out code related to animation
+	#TODO: finish animation
 	set_process(false)
-	#var move_direction = (target_coordinates - position).normalized()
 	var move_direction = target_coordinates
 	var target_position = position + Vector2(target_coordinates.x,target_coordinates.y) * grid_size
-	#animation_playback.start("move")
+	animation_playback.play()
 	
-	#var tween := create_tween()
-	#tween.set_ease(Tween.EASE_IN)
-	var end = $Pivot.position + Vector2(move_direction.x,move_direction.y) * grid_size
-	#tween.tween_property($Pivot, "position", end walk_animation_time)
+	if target_coordinates == Vector2i.UP:
+		$AnimatedSprite2D.rotation_degrees = 0
+	if target_coordinates == Vector2i.RIGHT:
+		$AnimatedSprite2D.rotation_degrees = 90
+	if target_coordinates == Vector2i.DOWN:
+		$AnimatedSprite2D.rotation_degrees = 180
+	if target_coordinates == Vector2i.LEFT:
+		$AnimatedSprite2D.rotation_degrees = 270
 	
-	#await tween.finished
-	$Pivot.position = Vector2.ZERO
+	var tween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_ELASTIC)
+	tween.set_ease(Tween.EASE_IN)
+	var end = $AnimatedSprite2D.position + Vector2(move_direction.x,move_direction.y) * grid_size
+	tween.tween_property($AnimatedSprite2D, "position", end, WALK_ANIMATION_TIME)
+	
+	await tween.finished
+	$AnimatedSprite2D.position = Vector2.ZERO
 	position = target_position
-	#animation_playback.start("idle")
+	animation_playback.stop()
 	
 	set_process(true)
 
@@ -77,7 +88,6 @@ func set_active(new_active: bool):
 	active = new_active
 
 func _on_body_entered(body: Node2D) -> void:
-	print(body.name)
 	if body.name.substr(0,3) == "Car":
 		death()
 		car_hit.emit()
@@ -86,6 +96,5 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
-	print(area.name)
 	if area.name.substr(0,4) == "Goal":
 		goal_hit.emit(area)

@@ -19,4 +19,4 @@ func _process(delta: float) -> void:
 func _on_texture_button_pressed() -> void:
 	#var game = preload("res://scenes/world.tscn")
 	#game.instantiate()
-	get_tree().change_scene_to_file("res://scenes/world.tscn")
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
