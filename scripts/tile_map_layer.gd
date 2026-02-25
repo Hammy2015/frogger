@@ -1,5 +1,7 @@
 extends TileMapLayer
 
+@onready var highscore_manager = $HighscoreManager
+
 @onready var frogger_ref = $Frogger
 var frog_on_log_ref
 var water_check
@@ -157,12 +159,16 @@ func game_over(result: bool):
 	if result:
 		#TODO: anything that might happen for winning
 		score += $ScoreTimer.time_left * 100
-		pass
+		
 	else:
 		#TODO: anything that might happen for losing
 		reset()
-		pass
-	pass
+		
+	
+	highscore_manager.add_new_highscore(score)
+	highscore_manager.save_highscore()
+	
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 func _on_car_1_timer_timeout() -> void:
 	spawn_car(1, $Cars/Car1Marker)
