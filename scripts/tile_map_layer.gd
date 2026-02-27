@@ -1,5 +1,7 @@
 extends TileMapLayer
 
+@onready var highscore_manager = $"../HighscoreManager"
+
 @onready var frogger_ref = $Frogger
 var frog_on_log_ref
 var water_check
@@ -27,6 +29,8 @@ func _ready() -> void:
 		goals.append(x)
 	score = 0
 	reset()
+	
+	highscore_manager.load_highscores()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -157,12 +161,13 @@ func game_over(result: bool):
 	if result:
 		#TODO: anything that might happen for winning
 		score += $ScoreTimer.time_left * 100
-		pass
-	else:
-		#TODO: anything that might happen for losing
-		reset()
-		pass
-	pass
+		
+	
+	highscore_manager.add_new_highscore(score)
+	highscore_manager.save_highscores()
+	
+	#get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://scenes/main_menu.tscn")
 
 func _on_car_1_timer_timeout() -> void:
 	spawn_car(1, $Cars/Car1Marker)
@@ -231,6 +236,7 @@ func _on_log_5_timer_timeout() -> void:
 
 func _on_frogger_car_hit() -> void:
 	stop_timers()
+	game_over(false)
 	pass # Replace with function body.
 
 
@@ -251,6 +257,7 @@ func _on_frogger_body_exited(body: Node2D) -> void:
 
 
 func _on_score_timer_timeout() -> void:
+	print("Score Timer out")
 	game_over(false)
 	pass # Replace with function body.
 
