@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://b68ughfrsxwli"]
+[gd_scene load_steps=9 format=3 uid="uid://b68ughfrsxwli"]
 
 [ext_resource type="PackedScene" uid="uid://bxm41mm30uuka" path="res://scenes/tile_map_layer.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://3yjpjagorucl" path="res://scenes/frogger.tscn" id="2_0wfyh"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ccayvft4x600k" path="res://scenes/log.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://b7w85wab46aud" path="res://scenes/goal.tscn" id="6_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://dj3g50fxofjul" path="res://scenes/hud.tscn" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://dc2racdpbimyw" path="res://scripts/HighscoreManager.gd" id="8_tipki"]
 
 [node name="Main" type="Node2D"]
 
@@ -96,6 +97,9 @@ wait_time = 3.0
 one_shot = true
 
 [node name="HUD" parent="." instance=ExtResource("6_tefeu")]
+
+[node name="HighscoreManager" type="Node" parent="."]
+script = ExtResource("8_tipki")
 
 [connection signal="body_exited" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_body_exited"]
 [connection signal="car_hit" from="TileMapLayer/Frogger" to="TileMapLayer" method="_on_frogger_car_hit"]

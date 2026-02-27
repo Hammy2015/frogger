@@ -34,7 +34,6 @@ func save_highscores():
 	file.close()
 
 func add_new_highscore(score: int):
-	print(score)
 	highscores.append(score)
 	# Sort the array in descending order by score
 	highscores.sort()
